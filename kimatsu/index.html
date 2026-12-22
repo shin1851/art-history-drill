@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>美術史特殊IID 期末ドリル</title>
+<meta name="theme-color" content="#1f1710">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="期末ドリル">
+<meta name="claude:search" content="18世紀オランダ風俗画の講義の期末テスト対策ドリル。作品情報、一問一答、手本当て、論述の4つのデッキを1枚ずつめくり、答えを見て「できた／まだ」で自己採点する。ダウの絵のようなアーチ型の窓枠のカードと、暗い茶色の地に黄土色と青の配色。フラッシュカード、単語帳、暗記カードのような学習ツール。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Noto+Sans+JP:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1f1710;--wall:#2b2017;--card:#3a2b1e;--ink:#f3e9d8;--dim:#c9b79c;--ochre:#e0a83e;--blue:#6f93e0;--ok:#7fbf7a;--ng:#e07a5f;--line:#5a4532}
+:root[data-theme=light]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+header{background:var(--wall);border-bottom:1px solid var(--line)}
+h1{font:800 clamp(28px,5vw,44px)/1.1 "Shippori Mincho",serif;margin:0 0 6px}
+.sub{color:var(--dim);margin:0;font-size:15px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+button{font:inherit;color:inherit;cursor:pointer;border-radius:10px;min-height:44px;padding:8px 16px;border:1px solid var(--line);background:var(--card)}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+nav button[aria-pressed=true]{background:var(--ochre);color:#1f1710;border-color:var(--ochre);font-weight:600}
+main{max-width:860px;margin:0 auto}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:14px;color:var(--dim);font-size:15px}
+.prog{flex:1 1 200px;height:8px;background:var(--wall);border-radius:4px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--ochre);width:0;transition:width .3s}
+.niche{background:linear-gradient(#4a3726,var(--card) 40%);border:2px solid #6b5138;border-radius:min(40vw,260px) min(40vw,260px) 14px 14px/180px 180px 14px 14px;padding:clamp(70px,10vw,96px) clamp(18px,5vw,48px) 28px;box-shadow:inset 0 -18px 30px #0004,0 18px 40px #0006;min-height:340px;position:relative}
+.niche::after{content:"";position:absolute;left:8%;right:8%;bottom:-14px;height:14px;background:#5a4430;border-radius:0 0 6px 6px}
+.tag{display:inline-block;font-size:13px;color:#1f1710;background:var(--ochre);border-radius:6px;padding:1px 8px;margin-bottom:10px;font-weight:600}
+.q{font:600 clamp(19px,2.6vw,24px)/1.5 "Shippori Mincho",serif;margin:0 0 18px;white-space:pre-line}
+.a{border-top:1px dashed var(--line);padding-top:14px;white-space:pre-line;font-size:16.5px}
+.a b{color:var(--ochre)}
+.a .note{display:block;color:var(--dim);font-size:14px;margin-top:8px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px;justify-content:center}
+.acts button{flex:1 1 150px;font-weight:600}
+#show{background:var(--blue);border-color:var(--blue);color:#0e1630}
+#ok{background:var(--ok);border-color:var(--ok);color:#10200f}
+#ng{background:var(--ng);border-color:var(--ng);color:#2a0f08}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;justify-content:center}
+.tools button{background:transparent;font-size:15px}
+.done{text-align:center}
+.done .big{font:800 clamp(40px,8vw,64px)/1 "Shippori Mincho",serif;color:var(--ochre);margin:10px 0}
+.keys{color:var(--dim);font-size:13px;text-align:center;margin-top:14px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band">
+<h1>美術史特殊IID 期末ドリル</h1>
+<p class="sub">18世紀オランダ画家による17世紀風俗画の「複製・借用・改変」。カードをめくって自己採点します。「まだ」にした問題だけをあとで解き直せます。</p>
+<nav id="decks" aria-label="デッキ"></nav>
+</header>
+<main class="band">
+<div class="bar"><span id="count"></span><div class="prog"><i id="pbar"></i></div><span id="score"></span></div>
+<section id="card" class="niche" aria-live="polite">
+<span class="tag" id="tag"></span>
+<p class="q" id="q"></p>
+<div class="a" id="a" hidden></div>
+<div class="acts">
+<button id="show">答えを見る</button>
+<button id="ok" hidden>できた</button>
+<button id="ng" hidden>まだ</button>
+</div>
+</section>
+<section id="fin" class="niche done" hidden>
+<p class="q">このデッキはおしまい</p>
+<p class="big" id="finScore"></p>
+<p id="finMsg" class="sub"></p>
+<div class="acts"><button id="retry">「まだ」だけ解き直す</button><button id="again">最初からもう一度</button></div>
+</section>
+<div class="tools">
+<button id="shuffle">シャッフル</button>
+<button id="restart">このデッキをやり直す</button>
+</div>
+<p class="keys">キーボード：スペース＝答えを見る ／ 1＝できた ／ 2＝まだ</p>
+</main>
+<script>
+{
+const D = {
+works: {name:"作品情報", items:[
+["ヘリット・ダウ《トランペット奏者》","1660-65年、油彩、板、38 x 29 cm\n<b>ルーヴル美術館、パリ</b>","借用の手本（17世紀）"],
+["ウィレム・ファン・ミーリス《トランペット奏者》","1700年、油彩、板、30.3 x 25.1 cm\n<b>アルテ・マイスター絵画館、ドレスデン</b>","★借用の代表例（ダウを手本に）"],
+["ウィレム・ファン・ミーリス《魚の行商のいる台所》","1713年、油彩、板、49.3 x 41 cm\n<b>ナショナル・ギャラリー、ロンドン</b>","ワッセナーのための台所の絵"],
+["ウィレム・ファン・ミーリス《台所の女性》","1715年、油彩、板、47 x 37 cm\n<b>ルーヴル美術館、パリ</b>","額縁のカタツムリ＝父のモチーフ"],
+["ウィレム・ファン・ミーリス《雑貨商》","1717年、油彩、板、49.5 x 41 cm\n<b>マウリッツハイス（ウィレム5世のギャラリー）、ハーグ</b>","手本：ダウ《雑貨商》1647年、ルーヴル"],
+["ウィレム・ファン・ミーリス《家禽商》","1733年、油彩、板、39 x 32.5 cm\n<b>国立美術館、アムステルダム</b>","★改変：指先まで優雅な仕草。1718年の別作品（所在地不明）と混同しない"],
+["ウィレム・ファン・ミーリス《陽気な酒飲み》","1699年、油彩、板、25 x 20.1 cm\n<b>絵画館、ベルリン</b>","父の自画像を「似ていない類似」で借用"],
+["ウィレム・ファン・ミーリス《リュート奏者》","1711年、油彩、板、50 x 40.5 cm\n<b>ウォレス・コレクション、ロンドン</b>","改変（洗練）の例"],
+["ルイ・デ・モニ《窓辺の老女》","18世紀中頃、油彩、板、40 x 31.5 cm\n<b>ブレディウス美術館、ハーグ</b>","手本：ダウ《窓辺でポットを持った老女》"],
+["ヘリット・ダウ《窓辺でポットを持った老女》","1660-65年頃、油彩、板、28.3 x 22.8 cm\n<b>美術史美術館、ウィーン</b>","デ・モニの手本"],
+["ルイ・デ・モニによるコピー、メツー《病床の女》","油彩、板、33.5 x 28 cm\n<b>ワズワース・アテネウム、ハートフォード</b>","複製（見込み制作）の例"],
+["フランス・ファン・ミーリス《牡蠣のディナー》","1661年、油彩、板、27 x 20 cm\n<b>マウリッツハイス、ハーグ</b>","ほかのヴァージョン：ケンブリッジ（フィッツウィリアム）、ロンドン（V&A）"],
+["フランス・ファン・ミーリス《煙草を吸う兵士（自画像）》","1662年、油彩、板、14 x 11 cm\n<b>ウースター美術館、ウースター</b>","息子ウィレムのコピーは個人蔵（クイズの作品）"],
+["ヘリット・ダウ《台所の召使い》","1652年、油彩、画布、33 x 23 cm\n<b>カールスルーエ州立美術館、カールスルーエ</b>","770→1,290→6,220リーヴル"],
+["ヘリット・ダウ《若い母親》（王子フリードリヒが絶賛）","1658年、油彩、板（アーチ型）、73.5 x 55.5 cm\n<b>マウリッツハイス美術館、ハーグ</b>","ベルリンの《若い母親》（1655-60年頃）とは別の作品"],
+["ヒエロニムス・ファン・デル・メイ《授乳をする母親と老女と二人の子供》","1735年(?)、油彩、板、37 x 32.2 cm\n<b>個人蔵</b>","複数の手本のモチーフを組み合わせた借用"],
+["ピーテル・ファン・デル・ウェルフ《ヴィーナスの彫刻と素描する少女と少年》","1715年、油彩、板、38.5 x 29 cm\n<b>国立美術館、アムステルダム</b>","子供の絵に古典彫刻を組み込む"],
+["ヨハネス・フェルメール《青衣の女》","1662-65年、油彩、布、46.6 x 39.1 cm\n<b>国立美術館、アムステルダム</b>","手紙の流行という題材"],
+["アールト・スハウマン（テル・ボルフに基づく）《女に硬貨を差し出す男》","1773年、紙、水彩、32.6 x 25.2 cm\n<b>テイレルス美術館、ハールレム</b>","原作：テル・ボルフ、ルーヴル美術館、パリ"],
+["スハルケン《鏡の前の女性》（フェルコリェがメゾチントで複製）","油彩、布、76 x 64 cm\n<b>マウリッツハイス（プリンス・ウィレム5世のギャラリー）、ハーグ</b>","複製版画の例"]
+].map(([w,a,n])=>({q:w+"\n\n制作年・素材・所蔵美術館・都市は？",a:a+`<span class="note">${n}</span>`}))},
+
+model: {name:"手本当て", items:[
+["ウィレム・ファン・ミーリス《トランペット奏者》1700年（ドレスデン）","<b>ヘリット・ダウ《トランペット奏者》</b>1660-65年（ルーヴル）\n共通点：アーチ型の窓枠、たくし上げた布、下の浮彫\n違い：恰幅のよい年配の奏者に変え、布の位置・絨毯・器物を組み替えた"],
+["ウィレム・ファン・ミーリス《陽気な酒飲み》1699年（ベルリン）","<b>父フランス・ファン・ミーリスの《自画像》</b>（1670年、RISD美術館、プロヴィデンス など）\n踏襲：グラス、肩越しの笑み、羽根のベレー帽、紫の胴衣と黄色い袖\n追加：酒を注ぐ女性、ヴァイオリン、カタツムリ"],
+["ルイ・デ・モニ《窓辺の老女》（ブレディウス美術館）","<b>ヘリット・ダウ《窓辺でポットを持った老女》</b>（美術史美術館、ウィーン）\n完全に同じではなく、自分なりに解釈した。地味な色調、もこもこした描き方"],
+["ウィレム・ファン・ミーリス《雑貨商》1717年（マウリッツハイス）","<b>ヘリット・ダウ《雑貨商》</b>1647年（ルーヴル）／1672年（ロイヤル・コレクション）"],
+["ウィレム・ファン・ミーリス《家禽商》1733年（国立美術館）","<b>ヘリット・ダウ《家禽商》</b>1670年頃（ナショナル・ギャラリー、ロンドン）"],
+["ファン・デル・メイ《授乳をする母親と老女と二人の子供》の4つのモチーフ","老女 ← <b>ウィレム・ファン・ミーリス《露店にて》</b>（フィッツウィリアム、ケンブリッジ）\nオウムと止まり木 ← <b>フランス・ファン・ミーリス《オウムに餌をやる女性》</b>（NG、ロンドン）\n授乳する母親 ← <b>ダウ《若い母親》</b>（ベルリン）\n子供たち ← ロンドンの作品（ネッチェル？）"],
+["ウィレム・ファン・ミーリスの《猿のいる室内》1719年（ドレスデン）","<b>ニコラース・ファン・フェーレンダール《猿のいる室内》</b>1686年（ドレスデン）"],
+["ウィレム・ファン・ミーリス《リュート奏者》1711年（ウォレス）と比べる17世紀の作品","<b>フランス・ファン・ミーリス《リュートを奏でる女》</b>1663年（王立スコットランド・アカデミー、エジンバラ）"],
+["ウィレム・ファン・ミーリスの古典的な人体の手本になった彫刻家","<b>フランシス・ファン・ボスアウト</b>（象牙の浮彫）\n1696〜1702年に13点を素描した（例：《ヴィーナスとキューピッド》素描、RISD美術館）"],
+["ウィレムが写した《麦わら帽をかぶった女》の原作者","<b>父フランス・ファン・ミーリス</b>\n原作は長く国外にあった → コピーが「オリジナルとして知られる」（アラールト・ド・ラ・クールト、1749年）"]
+].map(([q,a])=>({q:q+"\n\n手本（元の作品）は？",a}))},
+
+qa: {name:"一問一答", items:[
+["18世紀オランダ風俗画は長いあいだどう評価されてきたか？","17世紀の伝統の<b>創造性なき模倣</b>、伝統からの<b>逸脱</b>として過小評価されてきた"],
+["先生が「本当に問うべき」とした問いは？","なぜこれほど17世紀に<b>似ていて</b>、しかも<b>違う</b>のか"],
+["「影響」という概念を批判した美術史家は？","<b>マイケル・バクサンドール</b>（1985年）\n後の画家Yの方が主体であり、copy、quote、transformなどをする"],
+["授業の3つのキーワード（画家の選択1〜3）は？","<b>複製・借用・改変</b>"],
+["1672年以降、オランダの絵画市場に打撃を与えた出来事は？","<b>フランス軍のオランダ侵攻</b>（政治・経済に打撃、画家の数も減った）"],
+["「フランス国王との戦争以来、夫にはほとんど収入がなく…」と言ったのは？","<b>フェルメールの妻カタリーナ・ボルネス</b>（1676年の破産申告）"],
+["18世紀に画家とコレクターの距離が近くなった理由を2つ","①<b>画家の減少</b>　②<b>普通の市民が贅沢から離れた</b>\n→ 買い手が上層の富裕な市民に限られた"],
+["ファン・ホールによるダウの作品価格の変化は？","500-600 → <b>1,500-1,600ギルダー</b>\n（メツー 250→600、オスターデ 700→2,100、F.ファン・ミーリスらは3〜4倍）"],
+["ファン・ホールが挙げた、絵画の需要を減らした室内装飾の流行は？","<b>壁掛け（布）</b>と<b>イタリア風の漆喰装飾</b>"],
+["1680年以前に最も多かった風俗画の題材と、その割合の変化は？","<b>農民画</b>：36.9% → 8.5%（激減）"],
+["1680年以後に割合が増えた題材を3つ","<b>家庭の情景</b>（10.5→16.9%）、<b>子供</b>（3.1→12.7%）、<b>商業生活</b>（2.7→9.3%）"],
+["17世紀風俗画の題材が選ばれた4つの理由は？","①16世紀フランドルの<b>宗教画</b>に起源　②同時代の<b>文献</b>（詩・寓意画集・戯曲）\n③<b>プロテスタントの道徳観</b>（家庭指導書）　④社会の<b>慣習・流行</b>（手紙・音楽・市場）"],
+["オウムが富裕層のモチーフだとわかる根拠は？","デルフトの財産目録の研究で、裕福な家に<b>オウムの止まり木</b>が共通して出てくる"],
+["複製を作った理由として配布資料に挙げられた3項目は？","①<b>代用品</b>（コレクターの依頼／市場への見込み制作）\n②自分の制作の<b>着想源</b>　③<b>市場戦略</b>"],
+["先生が、質の異なるコピーの需要を説明するのに使った図の形は？","<b>ピラミッド型</b>（ハイブランドから手頃な品まで、ポストカードのたとえ）"],
+["コピーがたくさん作られると、原作はどうなる？","<b>より有名になり、価値も上がる</b>"],
+["《麦わら帽をかぶった女》のコピーについて財産目録に書いたのは誰か、それは何年か","<b>アラールト・ド・ラ・クールト</b>、<b>1749年</b>（父はピーテル・ド・ラ・クールト・ファン・デル・フォールト）"],
+["そのコピーの注文時の価格と、オリジナルの価格は？","コピー <b>80ギルダー</b>（「200の価値は十分」）／オリジナル <b>315ギルダー</b>／見積もり50（税金対策）"],
+["そのコピーが真作として売られたことを、先生はどう解釈したか？","だますためではない。<b>国外に出た絵は二度と見られず「存在しないのと同じ」</b>だった → 精巧なコピーは代用品として価値が高かった"],
+["ルイ・デ・モニの死後の競売目録からわかったことは？","「デ・モニによる○○のコピー」が何点もあった → <b>見込みで作ったコピーを在庫にしていた</b>"],
+["1767年の競売で、デ・モニが市長のために落札したもの（金額も）","<b>デ・モニ自身の作品</b>を207ギルダーで落札\n→ 人間関係と、その日に会場にいたことがわかる"],
+["財産目録の金額は売買価格か？","<b>見積もり</b>（税金・相続・破産のときに作られる）。部屋ごとに書かれることが多い"],
+["ウィレム・ファン・ミーリスのパトロンで、素朴な風俗画を愛した人物は？","<b>ヨハン・ヘンドリック・ファン・ワッセナー・オブダム</b>"],
+["ワッセナーの「日常生活で見慣れているもの…全てが真に迫っている」という言葉を記したのは？","<b>ジェルサン</b>編『フォンペルトゥイ・コレクション競売目録』<b>1748年</b>（パリ）"],
+["ウェイエルマンによると、ウィレムがワッセナーのために描いたのはどんな題材？","<b>当世風</b>の題材：家禽・肉・果物・野菜が並ぶ<b>台所</b>、商品で溢れた<b>店舗</b>"],
+["ウィレムを「自然に倣って…非常に精巧で真に迫っていた」と称賛した画家列伝は？","<b>ヨハン・ファン・ホール</b>『ネーデルラント画家・女性画家の新劇場』<b>1750-51年</b>"],
+["「盗んだ断片はシチューのように…独創性というソース」と書いたのは？","<b>アーノルト・ハウブラーケン</b>『大劇場』<b>1718-21年</b>"],
+["「似ていない類似」という考えを示したのは？","<b>フランシスクス・ユニウス</b>『古の絵画芸術』<b>1641年</b>"],
+["正しい借用は借用元の画家を讃えることになる、と述べたのは？","<b>フィリップス・アンゲル</b>『絵画芸術礼賛』<b>1642年</b>"],
+["借用元がわかると、見る人にとってどんな楽しみがある？","<b>謎解き</b>のような楽しさ＝芸術を理解する知的な人の<b>特権</b>"],
+["「似すぎた類似」（コピペ）の例として挙げられた画家は？","<b>ヘンドリック・ヤコブ・フート</b>"],
+["ウィレムが父のモチーフとして描き込んだ小さな生き物は？","<b>カタツムリ</b>"],
+["エグロン・ファン・デル・ネールの作品は、師フランス・ファン・ミーリスの作品とどこが違う？","<b>顔</b>：フランスは目鼻が中央に寄った顔、ファン・デル・ネールはまぶたの重いおおらかな顔"],
+["ラレッセの著書名と出版年は？","『<b>大絵画本</b>』<b>1707年</b>、アムステルダム（失明後の口述）"],
+["ラレッセは当世風を古代風にしようとすることを何にたとえた？","「<b>ロバを馬にしようとする</b>」ほど難しい（＝不可能）"],
+["ラレッセのいう「似通らない二人の姉妹」をひとつにする唯一の方法は？","<b>肌が露わになった身体部分</b>を、最も美しい形と<b>正確なプロポーション</b>で描くこと"],
+["ラレッセが当世風の表現に必ず求めたものは？","<b>優雅さ</b>（「ギリシャのヴィーナスのように美しく優雅」）"],
+["ラレッセが農民画の題材として批判したものを3つ","物乞い、娼婦、居酒屋、タバコを吸う者、便器、下品な子供 など"],
+["エメンスによる「古典主義」の定義は？","<b>古代芸術、特に古代彫刻</b>に体現された最も理想的な形を手本とする傾向"],
+["オランダの古典主義が広まるきっかけになった版画集を出したのは？","<b>ヤン・デ・ビスホップ</b>（メディチのヴィーナスなどの古代彫刻をいろいろな角度から版画にした）"],
+["ウィーズマンの説（洗練化）に対して、先生が指摘した点は？","洗練の流行は1620年代にもあった。18世紀は<b>描かれる人物の階級に関係なく優雅</b>に描かれている"],
+["18世紀の展覧会のタイトルが「○○の時代」でなく「優雅な時代」なのはなぜ？","レンブラントやフェルメールのような<b>スーパースターがいない</b>ため"],
+["ダウ《台所の召使い》の落札価格の推移は？","1706年 アムステルダム <b>770</b>ギルダー → 1741年 ハーグ <b>1,290</b>ギルダー → 1769年 パリ（ゲニャの競売）<b>6,220</b>リーヴル"],
+["カロリーネ・ルイーゼにゲニャの死を知らせた画商は（いつ？）","パリの銀行家兼画商<b>ヨハン・ハインリッヒ・エーベルツ</b>（<b>1768年4月</b>）"],
+["カロリーネ・ルイーゼがダウの作品を強く欲しがった理由は？","すでに持っていた<b>ダウ作品に満足していなかった</b>"],
+["1769年の競売で6,220リーヴルまで競り上げた版画家は？","<b>ヨハン・ゲオルク・ウィレ</b>（1715-1808、パリで活躍したドイツ出身の版画家）\nダウ《糸を巻き戻す老女》の複製版画も作った"],
+["1737年、ヘット・ロー宮殿でダウ《若い母親》を見て、父に絶賛の手紙を書いたのは？","<b>メクレンブルク＝シュヴェリーン公の王子フリードリヒ</b>（ウィレム4世を訪問）"],
+["カロリーネ・ルイーゼのためにデ・モニの作品を買い付けた画商は？","<b>ゴル・ファン・フランケンシュタイン</b>（「デ・モニは存命でライデンに住んでいる」）"],
+["ウィレムがボスアウトの彫刻を素描した期間と点数は？","<b>1696〜1702年</b>、<b>13点</b>（パトロンなど身近なコレクターが所蔵していた）"],
+["ルイ・デ・モニの描き方の特徴は？","くすんだ<b>パステル調</b>の18世紀らしい色、襟元や顔の<b>もこもこした</b>立体感\n17世紀風の素朴な題材を繰り返した（ライデンの精緻画の第三世代）"]
+].map(([q,a])=>({q,a}))},
+
+essay: {name:"論述", items:[
+["【本番の問1】18世紀の画家が17世紀オランダ風俗画を手本とした理由を、「歴史的状況」「芸術的状況」「絵画市場」から一つ以上選んで説明しなさい。","<b>歴史</b>：1672年フランス軍の侵攻 → 市場が縮小、画家が減る（ボルネスの言葉）。中流は絵画から離れ、富裕層が17世紀のコレクションを持ちつつ新作も買う\n<b>市場</b>：画家とコレクターの距離が近い → 需要に合わせる。価格高騰（ダウ500-600→1,500-1,600）→ 代用品や17世紀風の作品が求められる。ワッセナーとウィレム\n<b>芸術</b>：画家列伝が17世紀を規範にした。借用の理論（ハウブラーケン、アンゲル、ユニウス）"],
+["【本番の問2・借用】具体例を挙げて説明しなさい（作品情報を正確に）。","ウィレム・ファン・ミーリス《トランペット奏者》1700年、油彩、板、アルテ・マイスター絵画館、ドレスデン\n← ダウ《トランペット奏者》1660-65年、油彩、板、ルーヴル美術館、パリ\n型を借用：アーチ型の窓枠、布、浮彫 ／ 変えたところ：人物と器物\n→ シチューとソース（ハウブラーケン）、似ていない類似（ユニウス）、借用元を讃える（アンゲル）"],
+["【本番の問2・複製】具体例を挙げて説明しなさい（作品情報を正確に）。","ルイ・デ・モニによるメツー《病床の女》のコピー、油彩、板、ワズワース・アテネウム、ハートフォード\n死後の競売目録（1772年）に「デ・モニによるコピー」が多数 → 見込みで作った在庫\n＋ピラミッド型の需要、ド・ラ・クールトの「国外にあるのでこちらがオリジナルとして知られる」"],
+["【本番の問2・改変】具体例を挙げて説明しなさい（作品情報を正確に）。","ウィレム・ファン・ミーリス《家禽商》1733年、油彩、板、国立美術館、アムステルダム\n← ダウ《家禽商》（NG、ロンドン）の題材\n働く女性が指先まで優雅（ナイフを柔らかく持つ）\n→ ラレッセ『大絵画本』1707年（優雅さ、ヴィーナス、プロポーション）＋ボスアウトの素描13点（1696-1702年）"],
+["【応用】ウィレムのコピー《麦わら帽をかぶった女》が真作として売られたことを、当時のコピー観から論じなさい。","贋作に見えるが、写真のない時代、国外に出た絵は二度と見られず<b>「存在しないのと同じ」</b>\n精巧なコピーは原作を目の前に見せる → 価値があった（80→200、原作315）\n<b>だますためではなく代用品としての重要性</b>"],
+["【応用】1680年前後の題材の変化と、その理由を述べなさい。","農民画 36.9→8.5% ↓ ／ 家庭・子供・商業生活 ↑\n理由：ラレッセの農民画批判（古典主義）、富裕層の洗練された好み、ダウの題材の継承（ファン・デル・メイの組み合わせ）\n例外：ワッセナーは素朴な画を好んだ"],
+["【応用】階級に関係なく描かれる「優雅さ」を、理論と実践から説明しなさい。","先行研究（ウィーズマン：社会の洗練化）だけでは説明できない\n理論：ラレッセ（ロバと馬 → それでも欠陥を除けば完全になる → 優雅さ、露わな身体の比例）、デ・ビスホップの版画集\n実践：ウィレム → ボスアウトの素描 → 《家禽商》の指先"],
+["【応用】「影響」ではなく「画家の選択」として見る意義を論じなさい。","バクサンドール：受け手Yが主体\n「影響」として見る → 創造性のない模倣に見える\n「選択」として見る → 需要に応える戦略（デ・モニ）、似ていない類似（ウィレム vs フート）、古典主義による改変\n→ 18世紀独自の解釈と主体性が見えてくる"],
+["【応用】競売目録・財産目録・書簡からわかることを、具体例で説明しなさい。","財産目録：見積もり額、部屋ごとの配置、コレクターの考え（ド・ラ・クールト1749年）\n競売目録：書き込み → 来歴（絵の履歴書）、デ・モニの1767年の代理落札 → 人間関係・会場にいたこと・着想源\n書簡：エーベルツ・ゴル → 購入の過程、仲介者、価格の理由（ウィレとの競争）"]
+].map(([q,a])=>({q,a}))}
+};
+
+const $=i=>document.getElementById(i);
+let key="works", order=[], pos=0, res={}, shown=false, onlyNg=false;
+const LS="aihd-drill-ng";
+let ngSet={};
+try{ngSet=JSON.parse(localStorage.getItem(LS)||"{}")}catch(e){}
+const saveNg=()=>{try{localStorage.setItem(LS,JSON.stringify(ngSet))}catch(e){}};
+
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function setDeck(k,ids){
+  key=k; res={}; pos=0; shown=false;
+  order=ids||D[k].items.map((_,i)=>i);
+  render();
+}
+function nav(){
+  $("decks").innerHTML=Object.entries(D).map(([k,d])=>{
+    const n=(ngSet[k]||[]).length;
+    return `<button data-k="${k}" aria-pressed="${k===key}">${d.name}（${d.items.length}）${n?` ・ まだ${n}`:""}</button>`}).join("");
+}
+function render(){
+  nav();
+  const it=D[key].items, total=order.length;
+  const okN=Object.values(res).filter(v=>v).length, done=Object.keys(res).length;
+  $("count").textContent=pos<total?`${pos+1} / ${total}`:`${total} / ${total}`;
+  $("pbar").style.width=(total?done/total*100:0)+"%";
+  $("score").textContent=`できた ${okN} ・ まだ ${done-okN}`;
+  if(pos>=total){
+    $("card").hidden=true; $("fin").hidden=false;
+    $("finScore").textContent=`${okN} / ${total}`;
+    const ng=total-okN;
+    $("finMsg").textContent=ng?`「まだ」が${ng}問あります。解き直して覚えましょう。`:"全問できました。";
+    $("retry").hidden=!ng;
+    return;
+  }
+  $("card").hidden=false; $("fin").hidden=true;
+  const c=it[order[pos]];
+  $("tag").textContent=D[key].name;
+  $("q").textContent=c.q;
+  $("a").innerHTML=c.a;
+  $("a").hidden=!shown; $("show").hidden=shown; $("ok").hidden=!shown; $("ng").hidden=!shown;
+}
+function reveal(){if(!shown&&pos<order.length){shown=true;render();$("ok").focus()}}
+function grade(g){
+  if(!shown) return;
+  const id=order[pos]; res[id]=g;
+  const s=new Set(ngSet[key]||[]); g?s.delete(id):s.add(id); ngSet[key]=[...s]; saveNg();
+  pos++; shown=false; render(); if(pos<order.length) $("show").focus();
+}
+$("decks").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setDeck(b.dataset.k)});
+$("show").onclick=reveal; $("ok").onclick=()=>grade(true); $("ng").onclick=()=>grade(false);
+$("shuffle").onclick=()=>setDeck(key,shuffle(order.slice()));
+$("restart").onclick=()=>setDeck(key,order.slice().sort((a,b)=>a-b));
+$("again").onclick=()=>setDeck(key);
+$("retry").onclick=()=>setDeck(key,shuffle(order.filter(i=>!res[i])));
+addEventListener("keydown",e=>{
+  if(e.target.matches("button")&&!e.target.matches("#show,#ok,#ng")) return;
+  if(e.key===" "){e.preventDefault();if(!shown&&!$("card").hidden)reveal();return}
+  if(e.key==="1")grade(true); else if(e.key==="2")grade(false);
+});
+addEventListener("claude:export",e=>e.detail.setRows("#card",Object.values(D).flatMap(d=>d.items.map(it=>({デッキ:d.name,問題:it.q,答え:it.a.replace(/<[^>]+>/g,"")})))));
+const h=window.claude?.hot;
+h?.snapshot?.(()=>({key,order,pos,res}));
+const start=d=>{if(d&&d.key&&D[d.key]){key=d.key;order=d.order;pos=d.pos;res=d.res||{};render()}else setDeck("works")};
+h?.ready?h.ready(start):start(h?.data);
+}
+</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
+</body>
+</html>

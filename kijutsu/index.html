@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>美術史特殊IID 記述ドリル</title>
+<meta name="theme-color" content="#231b14">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="記述ドリル">
+<meta name="claude:search" content="期末テストの記述問題3問を、3つのステップで暗記するドリル。ステップ1は答案の因果関係をまとめたフローチャートで、空所にキーワードを入力して答え合わせできる。ステップ2は模範解答のキーワードを空欄に入力する穴埋めで、自動で答え合わせできる。ステップ3は白紙から答案を書き、必要なキーワードが入っているかをチェックして模範解答と見比べる。17世紀オランダの窓枠画のような石のアーチ、緑のカーテン、浮彫の窓台、デルフト焼のタイル、市松模様の床で立体的に仕立てた問題集。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Noto+Sans+JP:wght@400;500;700&family=BIZ+UDPGothic:wght@400;700&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ans:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI",Meiryo,sans-serif;--read:"BIZ UDPGothic","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI",Meiryo,"Noto Sans JP",sans-serif;--wall:#2a2119;--ink:#f3e9d8;--dim:#cdbb9f;--gold:#e2b24f;--gold2:#8a5f1c;--delft:#1f4a9e;--ok:#8fd486;--ng:#f39377;--blueL:#86a6ea;
+--st1:#cbb895;--st2:#9a8768;--st3:#5f5040;--st4:#3a3026}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{color:var(--ink);font:16px/1.6 var(--read);overflow-x:clip;
+background:radial-gradient(ellipse 70% 50% at 8% 0%,#6a4f33 0%,transparent 70%),radial-gradient(ellipse 60% 60% at 100% 100%,#120d09 0%,transparent 70%),linear-gradient(#2e241b,#1d1610);background-attachment:fixed;background-color:#231b14}
+.band{padding:clamp(18px,3vw,36px) max(4vw,16px)}
+header{max-width:980px;margin:0 auto;position:relative;z-index:1}
+.scene{position:relative;z-index:0;max-width:720px;margin:0 auto;pointer-events:none}
+.art{position:relative;width:100%;aspect-ratio:1232/1354;-webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent)}
+.art img,.art .fx{position:absolute;inset:0;width:100%;height:100%;display:block}
+.art::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 80% 75% at 40% 45%,transparent 55%,#1d1610cc)}
+.credit{position:absolute;left:14px;bottom:18%;margin:0;font-size:12px;color:#d8c8ab;text-shadow:0 1px 3px #000}
+.scene+header{margin-top:-90px}
+@media (min-width:1100px) and (min-aspect-ratio:1/1){
+:root{--artw:min(calc(100vh * 1232 / 1354),50vw)}
+.scene{position:fixed;left:0;top:0;bottom:0;width:var(--artw);max-width:none;margin:0}
+.art{position:absolute;left:0;top:50%;transform:translateY(-50%);-webkit-mask:linear-gradient(90deg,#000 70%,transparent);mask:linear-gradient(90deg,#000 70%,transparent)}
+.credit{bottom:14px;left:16px}
+.scene+header{margin-top:0}
+header,main{margin-left:calc(var(--artw) - 24px)!important;margin-right:auto!important}
+}
+
+/* 金の額縁 */
+.frame{position:relative;padding:clamp(16px,3vw,28px) clamp(18px,4vw,36px);background:radial-gradient(ellipse at 20% 0%,#4b3826,#231a12 75%);
+border:14px solid;border-image:linear-gradient(135deg,#f6dc93,#a8761f 22%,#f0cd76 40%,#6f4c12 62%,#e6bb5e 80%,#8a5f1c) 1;
+box-shadow:inset 0 0 0 2px #3a2a12,inset 6px 8px 22px #000a,0 14px 28px #000a,0 2px 0 #000}
+h1{font:800 clamp(28px,5vw,46px)/1.15 "Shippori Mincho",serif;margin:0 0 4px;word-break:keep-all;overflow-wrap:anywhere;color:#f2d48a;text-shadow:0 2px 0 #1a1008,0 0 18px #e2b24f33}
+.anno{font:18px/1 "IM Fell English SC",serif;color:#c9a35a;letter-spacing:.04em;margin:0 0 10px}
+.sub{color:var(--dim);margin:0;font-size:15px}
+
+/* デルフト焼タイル */
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px}
+.tiles button{position:relative;min-height:112px;border-radius:4px;padding:16px 12px 12px;text-align:center;color:#1b3f8c;font-weight:600;font-size:clamp(13px,1.7vw,16px);line-height:1.35;
+background:radial-gradient(circle at 0 0,var(--delft) 0 11px,transparent 12px),radial-gradient(circle at 100% 0,var(--delft) 0 11px,transparent 12px),radial-gradient(circle at 0 100%,var(--delft) 0 11px,transparent 12px),radial-gradient(circle at 100% 100%,var(--delft) 0 11px,transparent 12px),radial-gradient(ellipse at 30% 20%,#fffdf6,#ece6d6 70%,#d9d0bb);
+border:1px solid #b9b09a;box-shadow:inset 1px 1px 0 #fff,inset -2px -2px 4px #0002,0 4px 0 #7d7462,0 8px 14px #000a;transition:transform .15s,box-shadow .15s}
+.tiles button::before{content:"";position:absolute;inset:9px;border:1.5px solid #1f4a9e55;border-radius:50% / 40%;pointer-events:none}
+.tiles .no{display:block;font:800 24px/1.1 "Shippori Mincho",serif;color:var(--delft)}
+.tiles small{display:block;color:#3f5687;font-size:13px;font-weight:400;margin-top:4px}
+.tiles button[aria-pressed=true]{transform:translateY(-4px);box-shadow:inset 1px 1px 0 #fff,0 0 0 3px var(--gold),0 8px 0 #7d7462,0 14px 22px #000c}
+
+/* 真鍮のプレート */
+#steps{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+#steps button{flex:1 1 200px;font-weight:600;color:#2a2116;border:1px solid #2a2016;border-radius:6px;
+background:linear-gradient(#b9b4a8,#8d887d 55%,#6c675d);text-shadow:0 1px 0 #ddd8cc;box-shadow:inset 1px 1px 0 #e6e1d6,0 3px 0 #2a2016,0 6px 10px #0008}
+#steps button[aria-pressed=true]{background:linear-gradient(#f3d888,#c9963b 55%,#8a5f1c);text-shadow:0 1px 0 #f9e6b3;color:#2a1708}
+
+button{font:inherit;color:inherit;cursor:pointer;border-radius:8px;min-height:44px;padding:8px 14px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--blueL);outline-offset:2px}
+button:active{transform:translateY(2px)}
+main{position:relative;z-index:1;max-width:980px;margin:0 auto;padding-top:clamp(36px,5vw,56px);overflow-x:clip}
+
+/* 石のアーチの窓枠 */
+.niche{position:relative;padding:clamp(14px,2.4vw,24px) clamp(14px,2.4vw,24px) 0;
+border-radius:min(46vw,340px) min(46vw,340px) 6px 6px/130px 130px 6px 6px;
+background:linear-gradient(135deg,var(--st1),var(--st2) 35%,var(--st3) 75%,var(--st4));
+box-shadow:inset 3px 3px 0 #e2d3b2,inset -4px -4px 0 #2c241b,18px 26px 40px #000b,4px 6px 0 #1a130d}
+.niche::before{content:"";position:absolute;top:-10px;left:50%;transform:translateX(-50%);width:clamp(46px,7vw,64px);height:clamp(42px,6vw,56px);z-index:2;
+clip-path:polygon(0 0,100% 0,80% 100%,20% 100%);background:linear-gradient(135deg,#e0cfac,var(--st2) 55%,var(--st3));box-shadow:inset 2px 2px 0 #f0e4c8}
+.inner{position:relative;border-radius:min(44vw,320px) min(44vw,320px) 2px 2px/114px 114px 2px 2px;
+padding:clamp(58px,8vw,84px) clamp(16px,4.5vw,46px) 30px;
+background:radial-gradient(ellipse 90% 60% at 22% 8%,#5a4330,#2c2016 55%,#1b130d);
+box-shadow:inset 26px 30px 46px -12px #000d,inset -8px -6px 20px #7a5c3c66,inset 0 0 0 1px #00000080}
+.inner::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
+background:linear-gradient(118deg,#ffd99a1f 0%,#ffd99a0a 28%,transparent 46%)}
+.inner>*{position:relative;z-index:1}
+.inner>.nichebg{position:absolute;inset:0;z-index:0;border-radius:inherit;overflow:clip;pointer-events:none}
+.art2{position:sticky;top:0;width:100%;aspect-ratio:1232/1354;opacity:.4;filter:saturate(.9);-webkit-mask:linear-gradient(transparent,#000 10%,#000 78%,transparent);mask:linear-gradient(transparent,#000 10%,#000 78%,transparent)}
+.art2 img,.art2 .fx{position:absolute;inset:0;width:100%;height:100%;display:block}
+.inner{text-shadow:0 1px 3px #000d,0 0 1px #000a}
+@media (max-width:700px){.art2{top:14vh}}
+.curtain{transform-origin:85% 0;animation:sway 9s ease-in-out infinite;position:absolute;z-index:3;right:clamp(-10px,-1vw,0px);top:clamp(18px,4vw,36px);width:clamp(58px,15vw,150px);height:clamp(190px,34vw,330px);pointer-events:none;filter:drop-shadow(8px 10px 8px #000a)}
+.rod{position:absolute;z-index:3;left:8%;right:-6px;top:clamp(20px,4vw,38px);height:6px;border-radius:3px;background:linear-gradient(#f6dc93,#a8761f 60%,#5a3d0e);box-shadow:0 3px 4px #0009;pointer-events:none}
+.rod::after{content:"";position:absolute;right:-4px;top:-4px;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fbe7ad,#b5822a 60%,#5a3d0e)}
+
+/* 窓台と浮彫 */
+.sill{position:relative;margin:0 calc(-1 * clamp(22px,3.4vw,36px));height:clamp(64px,10vw,96px);border-radius:3px;
+background:linear-gradient(var(--st1) 0 10px,#7a6a52 10px 13px,var(--st2) 13px,var(--st3));
+box-shadow:inset 2px 0 0 #e2d3b2,inset -3px -3px 0 #2c241b,14px 18px 28px #000b}
+.sill svg{position:absolute;left:4%;right:4%;top:20px;bottom:10px;width:92%;height:calc(100% - 30px)}
+.floor{height:clamp(80px,12vw,140px);margin:0 -6% -10px;transform:perspective(420px) rotateX(58deg);transform-origin:top;
+background:repeating-conic-gradient(#120d09 0 25%,#d8cfbd 0 50%) 0 0/clamp(44px,7vw,72px) clamp(44px,7vw,72px);
+-webkit-mask:linear-gradient(#000 10%,transparent);mask:linear-gradient(#000 10%,transparent);opacity:.75}
+
+.ask{font:700 clamp(17px,2.2vw,20px)/1.75 var(--read);color:#fff8ea;letter-spacing:.02em;margin:0 0 6px;padding-right:clamp(42px,12vw,120px)}
+.tag{display:inline-block;font-size:13px;color:#2a1708;border-radius:3px;padding:2px 10px;margin-bottom:10px;font-weight:600;background:linear-gradient(#f3d888,#c9963b);box-shadow:0 2px 0 #5a3d0e}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 12px}
+.tools button,.row button{flex:1 1 auto;border:1px solid #1a0f07;color:#f3e2c4;
+background:linear-gradient(#6a4a2e,#43301d 60%,#33241a);box-shadow:inset 1px 1px 0 #9a7550,0 3px 0 #1a0f07,0 6px 10px #0008}
+button.pri{background:linear-gradient(#f3d888,#c9963b 55%,#8a5f1c);color:#2a1708;font-weight:600;text-shadow:0 1px 0 #f9e6b3;box-shadow:inset 1px 1px 0 #fff2c8,0 3px 0 #4a3008,0 6px 10px #0008}
+button[aria-pressed=true].tog{background:linear-gradient(#3b5fb5,#1f4a9e 60%,#163676);color:#eef3ff;box-shadow:inset 1px 1px 0 #8fb0f0,0 3px 0 #0c1d45,0 6px 10px #0008}
+.score{margin:6px 0 14px;color:var(--dim)}
+.score b{color:var(--gold);font:800 26px/1 "Shippori Mincho",serif}
+.text{font-family:var(--ans);font-weight:500;font-size:15px;line-height:2.25;color:#fffaf0;letter-spacing:.02em}
+.text p{margin:0 0 14px}
+.bl{font:inherit;font-size:1em;color:#fffaf0;background:#140e0a;border:0;border-bottom:2px solid var(--gold);border-radius:3px 3px 0 0;padding:1px 6px;margin:0 2px;min-height:32px;max-width:100%;vertical-align:baseline;
+box-shadow:inset 2px 2px 5px #000d,inset -1px -1px 0 #6b5236}
+.bl::placeholder{color:#8c7a62}
+.bl.ok{border-color:var(--ok);background:#16261a}
+.bl.ng{border-color:var(--ng);background:#3a1a12}
+.bl.shown{border-color:var(--blueL);background:#141d38}
+.fix{color:var(--ng);font-weight:600;font-size:.93em;margin:0 4px 0 2px;white-space:nowrap}
+.model{background:#150f0b;border-radius:6px;padding:16px 18px 4px;box-shadow:inset 3px 4px 12px #000c,inset -1px -1px 0 #5a4330}
+.model b{color:var(--gold);font-weight:600}
+textarea{width:100%;font:inherit;font-family:var(--ans);font-weight:500;font-size:15px;line-height:1.95;color:#fffaf0;letter-spacing:.02em;background:#140e0a;border:1px solid #0c0806;border-radius:6px;padding:16px;resize:vertical;min-height:340px;
+box-shadow:inset 4px 5px 14px #000d,inset -1px -1px 0 #6b5236}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.row span{flex:1 1 160px;color:var(--dim)}
+label.sub{display:block;margin:6px 0 8px}
+details{margin:14px 0;border-radius:6px;padding:4px 16px;background:linear-gradient(#3e2d1d,#2b1f15);box-shadow:inset 1px 1px 0 #6e5236,0 3px 0 #120c08}
+summary{cursor:pointer;min-height:42px;display:flex;align-items:center;color:var(--gold);font-weight:600}
+details p{margin:4px 0 12px;line-height:1.8}
+.keys{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:8px 0 18px}
+.keys li{border-radius:999px;padding:3px 12px;font-size:15px;border:1px solid;box-shadow:0 2px 0 #0008}
+.keys .hit{border-color:var(--ok);color:var(--ok);background:#16261a}
+.keys .miss{border-color:var(--ng);color:var(--ng);background:#3a1a12}
+h3{font:600 18px/1.4 "Shippori Mincho",serif;margin:20px 0 8px;color:var(--gold)}
+.next{margin-top:8px}
+.flowc{max-width:560px;margin:6px auto 0}
+.fh{display:flex;align-items:center;gap:12px;color:var(--c);font:700 17px/1.4 "Shippori Mincho",serif;margin:6px 0 12px;text-align:center}
+.fh::before,.fh::after{content:"";flex:1 1 20px;height:1px;background:var(--c);opacity:.7}
+.fn{position:relative;background:linear-gradient(#241a11,#1a120c);border:1.5px solid var(--c);border-left-width:7px;border-radius:8px;padding:8px 14px;text-align:center;font-family:var(--ans);font-weight:500;color:#fffaf0;letter-spacing:.02em;font-size:14px;line-height:2.15;
+box-shadow:inset 1px 1px 0 #ffffff14,5px 6px 0 #0008,8px 12px 18px #0007}
+.fn.st{border-width:3px;border-left-width:7px}
+.fn p{margin:0}
+.fn .fs{font-size:12.5px;color:#eadfca;line-height:2}
+.fn .bl{min-height:28px}
+@media (pointer:coarse){.bl,textarea{font-size:16px}}
+.fg{display:grid;gap:10px}
+.fk{background:linear-gradient(#f3d888,#d9a647 55%,#a8761f);border:1.5px solid #5a3d0e;border-left-width:1.5px;color:#1f1005;font-weight:700;box-shadow:inset 1px 1px 0 #fff3c8,5px 6px 0 #0009,8px 12px 18px #0007}
+.fk .fix{color:#8a1c00}
+.fa{position:relative;height:46px}
+.fa.short{height:30px}
+.fa::before{content:"";position:absolute;left:50%;top:4px;bottom:12px;width:2px;margin-left:-1px;background:#cdbb9f}
+.fa::after{content:"";position:absolute;left:50%;bottom:3px;margin-left:-7px;border:7px solid transparent;border-top:10px solid #cdbb9f;border-bottom:0}
+.fa span{position:absolute;left:calc(50% + 14px);top:50%;transform:translateY(-55%);font-size:13.5px;color:var(--dim);white-space:nowrap}
+.fcap{color:var(--dim);font-size:14px;line-height:1.7;margin:16px 0 0;text-align:center}
+[hidden]{display:none!important}
+@media(max-width:600px){.tiles{grid-template-columns:minmax(0,1fr)}.tiles button{min-height:72px;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;text-align:left;align-items:center;padding:12px 18px}.tiles .no{grid-row:span 2}.tiles small{margin:0}.tiles button::before{border-radius:6px}}
+.spark{position:absolute;z-index:60;width:46px;height:46px;pointer-events:none;opacity:0;animation:twinkle 3s ease-out forwards;filter:drop-shadow(0 0 4px #fff6d0) drop-shadow(0 0 14px #e2b24f) drop-shadow(0 0 26px #e2b24f99)}
+.spark.big{width:72px;height:72px}
+.spark svg{display:block;width:100%;height:100%}
+@keyframes twinkle{0%{opacity:0;transform:scale(.15) rotate(-60deg)}10%{opacity:1;transform:scale(1.35) rotate(0deg)}20%{transform:scale(.75) rotate(10deg)}32%{opacity:1;transform:scale(1.2) rotate(20deg)}44%{transform:scale(.8) rotate(30deg)}56%{opacity:1;transform:scale(1.15) rotate(40deg)}70%{opacity:.9;transform:scale(.85) rotate(50deg)}82%{opacity:.8;transform:scale(1.05) rotate(58deg)}100%{opacity:0;transform:translateY(-14px) scale(.4) rotate(80deg)}}
+@keyframes sway{0%,100%{transform:rotate(0deg) skewX(0deg)}25%{transform:rotate(1.4deg) skewX(-1.2deg)}50%{transform:rotate(-.6deg) skewX(.8deg)}75%{transform:rotate(.9deg) skewX(-.5deg)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.curtain{animation:none}.spark{animation:sparkfade 3s ease-out forwards}@keyframes sparkfade{0%,70%{opacity:1}100%{opacity:0}}}
+</style>
+</head>
+<body>
+<div class="scene" aria-hidden="true">
+<div class="art">
+<img src="milkmaid.webp" alt="" width="1232" height="1354" decoding="async">
+<svg class="fx anim" viewBox="0 0 1232 1354" preserveAspectRatio="none">
+<defs>
+<linearGradient id="gauze" x1="0" x2="1">
+<stop offset="0" stop-color="#f4ecd8" stop-opacity=".12"/><stop offset=".14" stop-color="#f4ecd8" stop-opacity=".4"/><stop offset=".28" stop-color="#e9dfc6" stop-opacity=".16"/><stop offset=".44" stop-color="#f7f0de" stop-opacity=".44"/><stop offset=".6" stop-color="#e9dfc6" stop-opacity=".18"/><stop offset=".76" stop-color="#f7f0de" stop-opacity=".42"/><stop offset=".9" stop-color="#e9dfc6" stop-opacity=".14"/><stop offset="1" stop-color="#f4ecd8" stop-opacity=".3"/>
+</linearGradient>
+<radialGradient id="beam" cx="0" cy=".3" r="1"><stop offset="0" stop-color="#fff1cc" stop-opacity=".9"/><stop offset="1" stop-color="#fff1cc" stop-opacity="0"/></radialGradient>
+<filter id="soft" x="-20%" y="-5%" width="140%" height="110%"><feGaussianBlur stdDeviation="1.4"/></filter>
+<filter id="haze" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="22"/></filter>
+<filter id="glow" x="-200%" y="-20%" width="500%" height="140%"><feGaussianBlur stdDeviation="3"/></filter>
+<filter id="feather" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="7"/></filter>
+<filter id="feather2" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="10"/></filter>
+<mask id="rigMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1232" height="1354"><path d="M598 150L700 128L800 135L860 190L882 300L912 400L935 480L938 600L928 700L926 788L700 798L560 790L520 800L472 806L385 806L345 790L335 700L348 598L385 570L450 540L490 440L530 395L578 340L580 250Z" fill="#fff" filter="url(#feather2)"/></mask>
+<mask id="headMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1232" height="1354"><path d="M588 160L700 126L812 138L868 200L872 330L805 392L760 420L690 432L628 402L586 340Z" fill="#fff" filter="url(#feather)"/></mask>
+<mask id="armMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1232" height="1354"><path d="M350 598L385 576L455 572L530 578L548 600L545 640L520 668L556 712L560 772L520 796L472 805L385 806L348 790L338 700Z" fill="#fff" filter="url(#feather)"/></mask>
+</defs>
+<rect x="0" y="0" width="78" height="440" fill="#fff4d6" opacity=".06"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values=".04;.17;.07;.21;.05;.04" keyTimes="0;.2;.38;.6;.82;1"/></rect>
+<path d="M78 30L560 560L520 980L78 440Z" fill="url(#beam)" filter="url(#haze)" opacity=".05"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values=".03;.09;.05;.1;.04;.03" keyTimes="0;.2;.38;.6;.82;1"/></path>
+<line x1="0" y1="7" x2="142" y2="7" stroke="#2a1c10" stroke-width="7" stroke-linecap="round"/>
+<path d="M20 8H132C128 120 136 240 126 330C120 400 112 440 108 472C96 466 86 476 74 470C62 464 52 476 40 468C36 380 30 300 26 220C22 140 20 70 20 8Z" fill="url(#gauze)" filter="url(#soft)"><animate attributeName="d" dur="6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.3;.65;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="M20 8H132C128 120 136 240 126 330C120 400 112 440 108 472C96 466 86 476 74 470C62 464 52 476 40 468C36 380 30 300 26 220C22 140 20 70 20 8Z;M20 8H132C136 120 148 240 142 330C138 400 132 440 130 474C116 468 104 478 90 472C76 466 64 478 50 470C44 380 36 300 30 220C24 140 21 70 20 8Z;M20 8H132C124 120 128 240 118 330C110 400 100 440 94 468C84 462 74 472 62 466C52 460 42 470 32 462C30 380 26 300 23 220C21 140 20 70 20 8Z;M20 8H132C128 120 136 240 126 330C120 400 112 440 108 472C96 466 86 476 74 470C62 464 52 476 40 468C36 380 30 300 26 220C22 140 20 70 20 8Z"/></path>
+<g mask="url(#rigMask)"><g><animateTransform attributeName="transform" type="rotate" dur="6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.38;.6;.9;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="0 740 760;-0.8 740 760;-0.8 740 760;0 740 760;0 740 760"/>
+<g transform="translate(740 760)"><g><animateTransform attributeName="transform" type="scale" dur="6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.38;.6;.9;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="1;1.007;1.005;1;1"/><g transform="translate(-740 -760)">
+<image href="milkmaid.webp" x="0" y="0" width="1232" height="1354" preserveAspectRatio="none"/>
+<g mask="url(#headMask)"><g><animateTransform attributeName="transform" type="rotate" dur="6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.3;.55;.85;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="0 705 415;-2.4 705 415;-1.4 705 415;-0.4 705 415;0 705 415"/><image href="milkmaid.webp" x="0" y="0" width="1232" height="1354" preserveAspectRatio="none"/></g></g>
+<g mask="url(#armMask)"><g><animateTransform attributeName="transform" type="rotate" dur="6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.38;.6;.9;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="0 525 600;-3.6 525 600;-3.6 525 600;0 525 600;0 525 600"/><image href="milkmaid.webp" x="0" y="0" width="1232" height="1354" preserveAspectRatio="none"/></g></g>
+</g></g></g>
+</g></g>
+<g class="milk">
+<path d="M416.0 764.0C415.0 786.0 415 807 415 832" fill="none" stroke="#fffdf4" stroke-width="10" opacity=".28" filter="url(#glow)"><animate attributeName="d" dur="6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.38;.6;.9;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="M416.0 764.0C415.0 786.0 415 807 415 832;M424.5 775.0C420.0 797.2 415 807 415 832;M425.1 775.0C420.3 797.1 415 807 415 832;M416.0 764.0C415.0 786.0 415 807 415 832;M416.0 764.0C415.0 786.0 415 807 415 832"/></path>
+<path d="M416.0 764.0C415.0 786.0 415 807 415 832" fill="none" stroke="#f6f0e0" stroke-width="3.6" stroke-linecap="round"><animate attributeName="d" dur="6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.38;.6;.9;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="M416.0 764.0C415.0 786.0 415 807 415 832;M424.5 775.0C420.0 797.2 415 807 415 832;M425.1 775.0C420.3 797.1 415 807 415 832;M416.0 764.0C415.0 786.0 415 807 415 832;M416.0 764.0C415.0 786.0 415 807 415 832"/><animate attributeName="stroke-width" dur="6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.38;.6;.9;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="3.3;4.8;4.8;3.3;3.3"/></path>
+<path d="M416.0 764.0C415.0 786.0 415 807 415 832" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-dasharray="5 9" opacity=".95"><animate attributeName="d" dur="6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.38;.6;.9;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="M416.0 764.0C415.0 786.0 415 807 415 832;M424.5 775.0C420.0 797.2 415 807 415 832;M425.1 775.0C420.3 797.1 415 807 415 832;M416.0 764.0C415.0 786.0 415 807 415 832;M416.0 764.0C415.0 786.0 415 807 415 832"/><animate attributeName="stroke-dashoffset" values="0;-28" dur=".45s" repeatCount="indefinite"/></path>
+<ellipse cx="416" cy="766" rx="7" ry="3" fill="#f8f2e2" opacity=".85"><animate attributeName="cx" dur="6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.38;.6;.9;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="416.0;424.7;425.3;416.0;416.0"/><animate attributeName="cy" dur="6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.38;.6;.9;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="766.0;777.0;777.0;766.0;766.0"/><animate attributeName="rx" dur="6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.38;.6;.9;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="6;9;9;6;6"/></ellipse>
+<ellipse cx="415" cy="830" rx="13" ry="2.6" fill="#f5efdf" opacity=".35"><animate attributeName="opacity" values=".25;.5;.25" dur="1.6s" repeatCount="indefinite"/></ellipse>
+<ellipse cx="415" cy="829" rx="2" ry=".8" fill="none" stroke="#fffaf0" stroke-width="1.6" opacity="0"><animate attributeName="rx" values="2;24" dur="1.8s" begin="0s" repeatCount="indefinite"/><animate attributeName="ry" values=".8;4.2" dur="1.8s" begin="0s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur="1.8s" begin="0s" repeatCount="indefinite"/></ellipse><ellipse cx="415" cy="829" rx="2" ry=".8" fill="none" stroke="#fffaf0" stroke-width="1.6" opacity="0"><animate attributeName="rx" values="2;24" dur="1.8s" begin="0.6s" repeatCount="indefinite"/><animate attributeName="ry" values=".8;4.2" dur="1.8s" begin="0.6s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur="1.8s" begin="0.6s" repeatCount="indefinite"/></ellipse><ellipse cx="415" cy="829" rx="2" ry=".8" fill="none" stroke="#fffaf0" stroke-width="1.6" opacity="0"><animate attributeName="rx" values="2;24" dur="1.8s" begin="1.2s" repeatCount="indefinite"/><animate attributeName="ry" values=".8;4.2" dur="1.8s" begin="1.2s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur="1.8s" begin="1.2s" repeatCount="indefinite"/></ellipse>
+<circle cx="415" cy="830" r="1.7" fill="#fffdf6" opacity="0"><animate attributeName="cx" values="415;408.4;404" dur=".8s" begin="0s" repeatCount="indefinite"/><animate attributeName="cy" values="830;817;829" dur=".8s" begin="0s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.45;1" keySplines=".2 .6 .4 1;.6 0 .8 .4"/><animate attributeName="opacity" values="1;1;0" dur=".8s" begin="0s" repeatCount="indefinite"/></circle><circle cx="415" cy="830" r="1.7" fill="#fffdf6" opacity="0"><animate attributeName="cx" values="415;420.4;424" dur=".8s" begin="0.35s" repeatCount="indefinite"/><animate attributeName="cy" values="830;817;829" dur=".8s" begin="0.35s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.45;1" keySplines=".2 .6 .4 1;.6 0 .8 .4"/><animate attributeName="opacity" values="1;1;0" dur=".8s" begin="0.35s" repeatCount="indefinite"/></circle><circle cx="415" cy="830" r="1.7" fill="#fffdf6" opacity="0"><animate attributeName="cx" values="415;412.6;411" dur=".8s" begin="0.6s" repeatCount="indefinite"/><animate attributeName="cy" values="830;817;829" dur=".8s" begin="0.6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.45;1" keySplines=".2 .6 .4 1;.6 0 .8 .4"/><animate attributeName="opacity" values="1;1;0" dur=".8s" begin="0.6s" repeatCount="indefinite"/></circle>
+</g>
+</svg>
+</div>
+<p class="credit">背景：ヨハネス・フェルメール《牛乳を注ぐ女》（アムステルダム国立美術館）</p>
+</div>
+<header class="band">
+<div class="frame">
+<h1>美術史特殊IID 記述ドリル</h1>
+<p class="anno">Leiden · Anno MDCC</p>
+<p class="sub">期末の3問を3つのステップで覚えます。ステップ1で因果関係のフローチャートの空所を埋めて答案の流れをつかみ、ステップ2で模範解答のキーワードを穴埋めし、ステップ3で白紙から書いてキーワードが入っているか確かめます。</p>
+</div>
+<nav id="qs" class="tiles" aria-label="問題"></nav>
+<nav id="steps" aria-label="ステップ">
+<button data-s="2">ステップ1　因果フロー</button>
+<button data-s="0">ステップ2　キーワード穴埋め</button>
+<button data-s="1">ステップ3　白紙から書く</button>
+</nav>
+</header>
+<main class="band">
+<section class="niche">
+<div class="rod" aria-hidden="true"></div>
+<svg class="curtain" viewBox="0 0 120 300" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<linearGradient id="fold" x1="0" x2="1">
+<stop offset="0" stop-color="#1c2e1b"/><stop offset=".12" stop-color="#4f7346"/><stop offset=".24" stop-color="#22381f"/><stop offset=".38" stop-color="#5d8352"/><stop offset=".52" stop-color="#25401f"/><stop offset=".66" stop-color="#55794a"/><stop offset=".8" stop-color="#1f331c"/><stop offset=".92" stop-color="#4a6c41"/><stop offset="1" stop-color="#18261a"/>
+</linearGradient>
+<linearGradient id="fringe" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f3d888"/><stop offset="1" stop-color="#8a5f1c"/></linearGradient>
+</defs>
+<path d="M6 0H120V286C104 270 86 274 70 290C62 250 40 200 44 150C36 118 18 92 22 60C14 40 8 18 6 0Z" fill="url(#fold)"><animate attributeName="d" dur="7s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.25;.5;.75;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="M6 0H120V286C104 270 86 274 70 290C62 250 40 200 44 150C36 118 18 92 22 60C14 40 8 18 6 0Z;M6 0H120V289C103 275 83 279 64 293C54 253 32 205 39 150C32 117 15 90 20 60C12 40 7 18 6 0Z;M6 0H120V286C104 270 86 274 70 290C62 250 40 200 44 150C36 118 18 92 22 60C14 40 8 18 6 0Z;M6 0H120V284C105 267 91 269 75 286C68 247 47 197 49 150C40 119 21 94 24 60C16 40 9 18 6 0Z;M6 0H120V286C104 270 86 274 70 290C62 250 40 200 44 150C36 118 18 92 22 60C14 40 8 18 6 0Z"/></path>
+<path d="M120 286C104 270 86 274 70 290" fill="none" stroke="url(#fringe)" stroke-width="7" stroke-dasharray="2 2"><animate attributeName="d" dur="7s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.25;.5;.75;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="M120 286C104 270 86 274 70 290;M120 289C103 275 83 279 64 293;M120 286C104 270 86 274 70 290;M120 284C105 267 91 269 75 286;M120 286C104 270 86 274 70 290"/></path>
+<path d="M34 120C50 128 70 126 92 118" fill="none" stroke="#c9963b" stroke-width="5" stroke-linecap="round"/>
+<path d="M34 120C50 128 70 126 92 118" fill="none" stroke="#f3d888" stroke-width="1.5" stroke-linecap="round"/>
+</svg>
+<div class="inner">
+<span class="tag" id="tag"></span>
+<p class="ask" id="ask"></p>
+
+<div id="s0" hidden>
+<div class="tools">
+<button class="pri" id="checkF">答え合わせ</button>
+<button id="retryF">間違えたところだけ消す</button>
+<button id="hintF" class="tog" aria-pressed="false">頭文字ヒント</button>
+<button id="showF">答えを全部見る</button>
+<button id="resetF">全部消す</button>
+</div>
+<p class="score" id="flowTip"></p>
+<div class="flowc" id="flows"></div>
+<button class="pri next" id="go1">ステップ2（キーワード穴埋め）へ進む</button>
+</div>
+
+<div id="s1">
+<div class="tools">
+<button class="pri" id="check1">答え合わせ</button>
+<button id="retry1">間違えたところだけ消す</button>
+<button id="hint" class="tog" aria-pressed="false">頭文字ヒント</button>
+<button id="show1">答えを全部見る</button>
+<button id="reset1">全部消す</button>
+</div>
+<p class="score" id="score1"></p>
+<div class="text" id="cloze"></div>
+<button class="pri next" id="go2" hidden>ステップ3（白紙から書く）へ進む</button>
+</div>
+
+<div id="s2" hidden>
+<details id="bones"><summary>骨組み（書く順番のヒント）を見る</summary><p id="bonesText"></p></details>
+<label for="essay" class="sub">ここに答案を書いてください（書いた内容はこのブラウザに保存されます）</label>
+<textarea id="essay"></textarea>
+<div class="row">
+<span id="len"></span>
+<button class="pri" id="check2">答え合わせ</button>
+<button id="clear2">書き直す</button>
+</div>
+<div id="res2" hidden>
+<p class="score" id="score2"></p>
+<ul class="keys" id="keys"></ul>
+<h3>模範解答（太字＝キーワード）</h3>
+<div class="text model" id="model"></div>
+</div>
+</div>
+</div>
+<div class="sill" aria-hidden="true">
+<svg viewBox="0 0 600 50" preserveAspectRatio="xMidYMid slice">
+<g fill="none" stroke-linecap="round">
+<g stroke="#e4d6b6" stroke-width="3.2" transform="translate(-1.2 -1.2)">
+<path d="M0 25C40 0 60 50 100 25S160 0 200 25S260 50 300 25S360 0 400 25S460 50 500 25S560 0 600 25"/>
+<path d="M50 14c8-10 20-8 22 2M150 36c8 10 20 8 22-2M250 14c8-10 20-8 22 2M350 36c8 10 20 8 22-2M450 14c8-10 20-8 22 2M550 36c8 10 20 8 22-2"/>
+</g>
+<g stroke="#2a2118" stroke-width="3.4" transform="translate(1.6 1.8)">
+<path d="M0 25C40 0 60 50 100 25S160 0 200 25S260 50 300 25S360 0 400 25S460 50 500 25S560 0 600 25"/>
+<path d="M50 14c8-10 20-8 22 2M150 36c8 10 20 8 22-2M250 14c8-10 20-8 22 2M350 36c8 10 20 8 22-2M450 14c8-10 20-8 22 2M550 36c8 10 20 8 22-2"/>
+</g>
+<g stroke="#9a8768" stroke-width="3.4">
+<path d="M0 25C40 0 60 50 100 25S160 0 200 25S260 50 300 25S360 0 400 25S460 50 500 25S560 0 600 25"/>
+<path d="M50 14c8-10 20-8 22 2M150 36c8 10 20 8 22-2M250 14c8-10 20-8 22 2M350 36c8 10 20 8 22-2M450 14c8-10 20-8 22 2M550 36c8 10 20 8 22-2"/>
+</g>
+</g>
+<g>
+<g fill="#e4d6b6" transform="translate(-1 -1)"><circle cx="100" cy="25" r="5"/><circle cx="200" cy="25" r="5"/><circle cx="300" cy="25" r="7"/><circle cx="400" cy="25" r="5"/><circle cx="500" cy="25" r="5"/></g>
+<g fill="#2a2118" transform="translate(1.5 1.5)"><circle cx="100" cy="25" r="5"/><circle cx="200" cy="25" r="5"/><circle cx="300" cy="25" r="7"/><circle cx="400" cy="25" r="5"/><circle cx="500" cy="25" r="5"/></g>
+<g fill="#a08d6d"><circle cx="100" cy="25" r="5"/><circle cx="200" cy="25" r="5"/><circle cx="300" cy="25" r="7"/><circle cx="400" cy="25" r="5"/><circle cx="500" cy="25" r="5"/></g>
+</g>
+</svg>
+</div>
+</section>
+<div class="floor" aria-hidden="true"></div>
+</main>
+<script>
+{
+const Q=[
+{short:"(1) 手本とした理由",
+ask:"（１）なぜ彼らは17世紀オランダ風俗画を手本としたのか、その理由を当時の「歴史的状況」、「芸術的状況」、「絵画市場・コレクター・画商などの状況」から、一つ以上選んで説明しなさい。",
+bones:"市場の状況から説明すると宣言 → 1672年の侵攻で市場が縮小、中流が離れる → 買い手は富裕なコレクター → では、なぜ需要が集まったか（①コレクター：ジェルサン「真に迫っている」＝写実の鑑賞の喜び ②市場：ファン・ホール ダウ 500〜600→1,500〜1,600＝資産価値 ③画商：国外にも仲介＝国際的な競争・流出）→ オリジナルが入手困難 → 代わりの複製・新作 → ウィレムとワッセナー → 主体的な選択",
+text:`私は「[[絵画市場]]・コレクター・画商などの状況」から説明する。[[1672]]年の[[フランス]]軍侵攻で市場は[[縮小]]し、[[中流]]の市民は絵画から離れた。買い手は17世紀絵画を収集する一握りの[[富裕]]な[[コレクター]]に限られ、画家は彼らの[[好み]]に合わせて制作するようになった。
+では、なぜ17世紀風俗画に[[需要]]が集まったのか。第一に[[コレクター]]にとって、パリの画商[[ジェルサン]]が「[[日常生活]]で見慣れているもの…全てが[[真に迫っている]]」と評したように、身近な場面を[[精緻]]に描く[[写実]]は[[鑑賞の喜び]]であった。第二に[[市場]]では、[[ファン・ホール|ヨハン・ファン・ホール|ホール]]によれば[[ダウ|ヘリット・ダウ]]の作品が[[500〜600]]ギルダーから[[1,500〜1,600]]ギルダーへ[[高騰]]し、高い[[資産価値]]を持った。第三に[[画商]]は[[国外]]のコレクターにも売買を[[仲介]]し、名作は[[国際的]]な競争の的となって国外へ[[流出]]した。
+こうして[[オリジナル]]が入手困難になると、その[[代わり|代用品]]となる[[複製]]や17世紀風の新作が求められた。例えば[[ウィレム・ファン・ミーリス|ウィレム]]は、パトロンの[[ワッセナー|ファン・ワッセナー・オブダム|ファン・ワッセナー]]のために[[台所]]や[[店]]の場面を描いた。したがって17世紀風俗画を手本としたのは、[[創造性]]の欠如ではなく、市場の需要に応えた18世紀の画家の[[主体的な選択|主体的選択]]であった。`,
+keys:[["1672"],["フランス"],["中流"],["富裕"],["コレクター"],["ジェルサン"],["真に迫"],["精緻","写実"],["鑑賞"],["ファン・ホール","ホール"],["ダウ"],["1,500","1500"],["資産"],["画商"],["国外","国際"],["流出"],["オリジナル"],["複製"],["ウィレム"],["ワッセナー"],["創造性"],["主体的"]]},
+
+{short:"(2) 借用の具体例",
+ask:"（２）18世紀オランダ画家が行った「複製」「借用」「改変」から１つ選び、授業で扱った具体例を挙げて、説明しなさい。作品情報（画家名・《作品名》・素材・[可能であれば制作年]・所蔵美術館名・美術館の所在都市名）は正確に記載してください。",
+bones:"2作品の情報 → 借りた型（窓枠・布・浮彫）→ 変えた点（人物・布・絨毯・瓶）→ 理論家3人（ハウブラーケン、ユニウス、アンゲル）→ 謎解きの楽しみ → フートとの比較 → 主体的な選択",
+text:`私は「[[借用]]」を取り上げる。具体例は、[[ウィレム・ファン・ミーリス]]《[[トランペット奏者]]》（[[1700]]年、[[油彩]]、[[板]]、[[アルテ・マイスター絵画館]]、[[ドレスデン]]）である。この作品は、17世紀[[ライデン]]の[[精緻画]]家[[ヘリット・ダウ|ダウ]]の《トランペット奏者》（[[1660-65|1660-1665]]年、油彩、板、[[ルーヴル美術館|ルーヴル]]、[[パリ]]）を手本としている。
+ウィレムは、[[アーチ]]型の窓枠から人物が身を乗り出してトランペットを吹く構図、たくし上げられた豪華な[[布]]、窓枠の下の[[浮彫|浮き彫り|レリーフ]]という、ダウの典型的な「窓枠（[[ニッチ]]）」の型を借用している。一方で、ダウの若く優美な奏者を、腰に手を当てた[[恰幅のよい|恰幅の良い]]男に置き換え、布を反対側にたくし上げ、窓台に模様入りの[[絨毯]]を垂らして[[ガラス瓶]]を置くなど、人物と小道具を組み替えている。
+当時の理論は、こうした借用を肯定していた。[[ハウブラーケン]]は、盗んだ断片は[[シチュー]]のように画家の意匠に溶け込み、「[[独創性]]というソース」を加えれば風味豊かに仕上がると述べた。[[ユニウス]]は古い芸術を作り変えて「[[似ていない類似]]」を生むことを評価し、[[アンゲル]]は正しい借用は借用元の画家を[[讃える|称える]]ことになると述べた。見る者は、ダウを思い起こしながら違いを見つけるという、[[謎解き]]のような知的な楽しみを味わえたのである。構図をほぼそのまま写した[[ヘンドリック・ヤコブ・フート|フート]]の「[[似すぎた類似]]」と比べれば、ウィレムの工夫は明らかである。
+ダウの作品が[[高騰]]して入手困難だった18世紀に、こうした作品はコレクターの需要に応えるものだった。ウィレムの借用は単なる[[模倣]]ではなく、17世紀の巨匠を讃えながら18世紀の新しい[[解釈]]を加える、[[主体的な選択|主体的選択]]であった。`,
+keys:[["借用"],["ウィレム・ファン・ミーリス"],["トランペット奏者"],["1700"],["油彩"],["板"],["アルテ・マイスター絵画館"],["ドレスデン"],["ダウ"],["1660"],["ルーヴル"],["パリ"],["窓枠","ニッチ"],["浮彫","浮き彫り","レリーフ"],["恰幅"],["ハウブラーケン"],["シチュー"],["ユニウス"],["似ていない類似"],["アンゲル"],["讃え","称え"],["フート"],["主体的"]]},
+
+{short:"(3) 応用：コレクターと画商",
+ask:"（３）応用問題（予想）：コレクターや画商による絵画の収集・売買は、18世紀の絵画にとってどのような意味を持ったか。授業で扱った事例を挙げて論じなさい。",
+bones:"カロリーネ・ルイーゼ → ダウ作品に不満 → 1768年4月、エーベルツがゲニャの死を知らせる → 1769年《台所の召使い》6,220リーヴル（770→1,290から上昇）→ ウィレの日記 → デ・モニの2点（ゴル、目利き、全盛期、もう描けない）→ ダウを補う → 同じ価値の体系",
+text:`本問について、授業で扱った[[バーデン]]辺境伯夫人[[カロリーネ・ルイーゼ]]の収集を例に、コレクターと画商が18世紀の絵画の価値をどのように形作ったかを論じる。
+カロリーネ・ルイーゼは、所有する[[ダウ]]作品に[[満足せず]]、ダウの作品を強く求めていた。[[1768]]年[[4]]月、[[パリ]]の銀行家兼画商[[エーベルツ|エバーツ]]から名高いコレクター、[[ゲニャ]]の死を知らされると、[[競売]]を待ちながら入念に購入計画を立てた。そして[[1769]]年、ヘリット・ダウ《[[台所の召使い|台所の召使]]》（[[1652]]年、油彩、[[画布|布]]、[[カールスルーエ州立美術館]]、[[カールスルーエ]]）を、[[代理人]]を通じて[[6,220]][[リーヴル]]で落札した。この作品は[[1706]]年には[[770]]ギルダー、[[1741]]年には[[1,290]]ギルダーであり、価格は大きく上昇していた。版画家[[ウィレ]]が6,220リーヴルまで競り上げて敗れ、「本当に[[心残り]]」と日記に記したように、ダウの作品は[[国際的]]な競争の的であった。
+注目すべきは、彼女が同じ時期に18世紀の画家[[ルイ・デ・モニ|デ・モニ]]の作品も求めたことである。画商[[ゴル・ファン・フランケンシュタイン|ゴル]]は[[目利き]]に品質を確かめさせ、「[[全盛期]]の作品」と判断した《[[魚売りの女]]》と《[[猫から鳥を守る少年]]》（いずれもカールスルーエ州立美術館）を、デ・モニがもはや[[絵を描けない]]体であったため、高値でも購入した。デ・モニの作品は、[[アーチ]]型の窓枠に市井の人物を置くダウの[[型]]を受け継いでおり、高騰したダウを[[補う]]存在であった。
+このように、コレクターの需要と画商の国際的な[[ネットワーク]]は、17世紀の巨匠と、それを複製・借用する18世紀の画家を、同じ[[価値の体系]]の中に位置づけた。18世紀の画家の選択はこうした市場の中で生まれ、当時は高く[[評価]]されていたのである。`,
+keys:[["カロリーネ・ルイーゼ"],["ダウ"],["満足"],["エーベルツ","エバーツ"],["ゲニャ"],["1769"],["台所の召使"],["1652"],["画布"],["カールスルーエ州立美術館"],["6,220","6220"],["770"],["1,290","1290"],["ウィレ"],["デ・モニ"],["ゴル"],["目利き"],["全盛期"],["魚売りの女"],["猫から鳥を守る少年"],["補う"],["価値の体系"]]}
+];
+
+const N=s=>String(s).normalize("NFKC").replace(/[\s・,，、。「」『』()（）《》.]/g,"").replace(/[〜~‐‑–—―−-]/g,"-").replace(/ヴァ/g,"バ").replace(/ヴィ/g,"ビ").replace(/ヴ/g,"ブ").replace(/良/g,"よ");
+const E=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const P=Q.map(q=>{const parts=q.text.split(/\[\[(.+?)\]\]/);const blanks=[];parts.forEach((p,i)=>{if(i%2)blanks.push(p.split("|"))});return{parts,blanks}});
+
+const $=i=>document.getElementById(i);
+(()=>{const a=document.querySelector(".scene .art"),inner=document.querySelector(".inner");if(!a||!inner)return;
+  const w=document.createElement("div");w.className="nichebg";w.setAttribute("aria-hidden","true");
+  w.innerHTML=a.outerHTML.replace('class="art"','class="art2"').replace(/id="([\w-]+)"/g,'id="$1-n"').replace(/url\(#([\w-]+)\)/g,"url(#$1-n)");
+  inner.prepend(w)})();
+if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.querySelectorAll(".curtain,.fx").forEach(v=>v.pauseAnimations?.());
+const STAR='<svg viewBox="0 0 24 24"><defs><radialGradient id="sg"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#fff1b8"/><stop offset="1" stop-color="#f0c060"/></radialGradient></defs><path d="M12 0C12.9 7.6 16.4 11.1 24 12C16.4 12.9 12.9 16.4 12 24C11.1 16.4 7.6 12.9 0 12C7.6 11.1 11.1 7.6 12 0Z" fill="url(#sg)"/><circle cx="12" cy="12" r="1.6" fill="#fff"/></svg>';
+function spark(x,y,delay,big){const e=document.createElement("span");e.className="spark"+(big?" big":"");e.setAttribute("aria-hidden","true");e.innerHTML=STAR;const h=big?36:23;e.style.left=Math.max(0,Math.min(x-h,document.documentElement.clientWidth-2*h))+"px";e.style.top=(y-h)+"px";e.style.animationDelay=delay+"ms";document.body.appendChild(e);setTimeout(()=>e.remove(),3200+delay)}
+function sparkle(sel,scoreEl,perfect){
+  const els=[...document.querySelectorAll(sel)].filter(e=>e.getBoundingClientRect().width>0);
+  els.slice(0,60).forEach((el,i)=>{const r=el.getBoundingClientRect();spark(r.right+scrollX-6,r.top+scrollY+2,Math.min(i*70,1400),false)});
+  if(perfect&&scoreEl){const r=scoreEl.getBoundingClientRect(),cx=r.left+scrollX+r.width/2,cy=r.top+scrollY+r.height/2;for(let i=0;i<10;i++){const a=i/10*Math.PI*2;spark(cx+Math.cos(a)*78,cy+Math.sin(a)*44,150+i*90,true)}}
+}
+const LS="aihd-essay-drill-v1";
+let S={q:0,step:2,hint:false,flow:[[],[],[]],fmarks:[[],[],[]],bestF:[null,null,null],cloze:[[],[],[]],marks:[[],[],[]],essay:["","",""],done2:[false,false,false],best1:[null,null,null],best2:[null,null,null]};
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
+
+function nav(){
+  $("qs").innerHTML=Q.map((q,i)=>{
+    const b1=S.best1[i],b2=S.best2[i],bf=S.bestF[i];
+    const t=`フロー ${bf==null?"—":bf+"/"+FB[i].length} ・ 穴埋め ${b1==null?"—":b1+"/"+P[i].blanks.length} ・ 記述 ${b2==null?"—":b2+"/"+q.keys.length}`;
+    const m=q.short.match(/^(\(\d\))\s*(.*)$/);
+    return `<button data-q="${i}" aria-pressed="${i===S.q}"><span class="no">${m[1]}</span>${m[2]}<small>${t}</small></button>`}).join("");
+  document.querySelectorAll("#steps button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.s===S.step)));
+}
+function drawCloze(){
+  const q=S.q,{parts,blanks}=P[q],vals=S.cloze[q],mk=S.marks[q];
+  let k=0;
+  const html=parts.map((p,i)=>{
+    if(!(i%2))return E(p).replace(/\n/g,"</p><p>");
+    const j=k++,ans=blanks[j][0],m=mk[j]||"";
+    const w=Math.min(ans.length*1.05+1.6,17);
+    const ph=S.hint?E(ans[0])+"…":"";
+    return `<input class="bl ${m}" id="b${j}" data-j="${j}" style="width:${w}em" value="${E(vals[j]||"")}" placeholder="${ph}" aria-label="空欄${j+1}" autocomplete="off" enterkeyhint="next">${m==="ng"?`<span class="fix">${E(ans)}</span>`:""}`;
+  }).join("");
+  $("cloze").innerHTML="<p>"+html+"</p>";
+  const n=blanks.length,ok=mk.filter(x=>x==="ok").length,checked=mk.some(x=>x==="ok"||x==="ng");
+  $("score1").innerHTML=checked?`正解 <b>${ok}</b> / ${n}　${ok===n?"全問正解です。ステップ3に進みましょう。":"赤い空欄は、正しい答えを横に表示しています。"}`:`空欄は${n}個あります。埋めたら「答え合わせ」を押してください。Enterで次の空欄に移ります。`;
+  $("go2").hidden=!(checked&&ok===n);
+}
+function drawEssay(){
+  const q=S.q,t=S.essay[q];
+  $("bonesText").textContent=Q[q].bones;
+  $("essay").value=t;
+  len();
+  $("res2").hidden=!S.done2[q];
+  if(S.done2[q])grade2(false);
+}
+function len(){const t=$("essay").value.replace(/\s/g,"");$("len").textContent=`${t.length}字（模範解答は約${P[S.q].parts.map((p,i)=>i%2?p.split("|")[0]:p).join("").replace(/\s/g,"").length}字）`}
+function grade2(record){
+  const q=S.q,txt=N(S.essay[q]),ks=Q[q].keys;
+  const res=ks.map(a=>a.some(x=>txt.includes(N(x))));
+  const hit=res.filter(Boolean).length;
+  if(record){S.best2[q]=Math.max(S.best2[q]??0,hit);S.done2[q]=true;save();nav()}
+  $("score2").innerHTML=`キーワード <b>${hit}</b> / ${ks.length}　${hit===ks.length?"すべて入っています。":"赤いキーワードが抜けています。"}`;
+  $("keys").innerHTML=ks.map((a,i)=>`<li class="${res[i]?"hit":"miss"}">${res[i]?"✓":"✗"} ${E(a[0])}</li>`).join("");
+  const {parts}=P[q];
+  $("model").innerHTML="<p>"+parts.map((p,i)=>i%2?`<b>${E(p.split("|")[0])}</b>`:E(p).replace(/\n/g,"</p><p>")).join("")+"</p>";
+}
+const FC={s:"#cbb895",g:"#e2b24f",b:"#86a6ea"};
+const F=[
+{cap:"市場が縮んで買い手が富裕なコレクターに絞られ、三つの理由で17世紀風俗画に需要が集中した結果、代わりとなる作品が求められた、という流れです。",items:[
+ {h:"歴史的状況",c:"s"},
+ {n:["[[1672]]年 [[フランス]]軍の侵攻"]},
+ {n:["市場の[[縮小]]","[[中流]]の市民が絵画から離れる"],a:"打撃"},
+ {n:["買い手は一握りの[[富裕]]な[[コレクター]]","→ 画家は彼らの[[好み]]に合わせて制作"],a:"残るのは"},
+ {h:"なぜ17世紀風俗画に需要が集まったか",c:"g",a:"では"},
+ {g:[["① コレクター：画商[[ジェルサン]]","「[[日常生活]]で見慣れているもの…","全てが[[真に迫っている]]」","→ [[精緻]]な[[写実]]＝[[鑑賞の喜び]]"],
+     ["② 市場：[[ファン・ホール|ヨハン・ファン・ホール|ホール]]","[[ダウ|ヘリット・ダウ]] [[500〜600]] → [[1,500〜1,600]]ギルダー","→ [[高騰]]＝高い[[資産価値]]"],
+     ["③ 画商：[[国外]]のコレクターにも[[仲介]]","→ [[国際的]]な競争の的・国外へ[[流出]]"]]},
+ {h:"その結果",c:"s",a:"こうして"},
+ {n:["[[オリジナル]]が入手困難に"]},
+ {n:["その[[代わり|代用品]]となる[[複製]]と","17世紀風の新作に需要"],a:"そこで"},
+ {n:["[[ウィレム・ファン・ミーリス|ウィレム]]","パトロン[[ワッセナー|ファン・ワッセナー・オブダム|ファン・ワッセナー]]のために","[[台所]]や[[店]]の場面"],a:"例",st:1},
+ {k:["[[創造性]]の欠如ではなく","市場の需要に応えた[[主体的な選択|主体的選択]]"],a:"したがって"}]},
+{cap:"手本 → 借りた型 → 変えた点 → 18世紀の作品、という借用の中身と、それを支えた理論・市場をつないでいます。",items:[
+ {h:"手本（17世紀）",c:"s"},
+ {n:["[[ヘリット・ダウ|ダウ]]《[[トランペット奏者]]》","[[1660-65|1660-1665]]年・油彩、板","[[ルーヴル美術館|ルーヴル]]（[[パリ]]）"]},
+ {n:["借りた型＝「窓枠（[[ニッチ]]）」","[[アーチ]]型の窓枠・たくし上げた[[布|カーテン]]","窓枠の下の[[浮彫|浮き彫り|レリーフ]]"],a:"借りる"},
+ {n:["変えた点","若く優美な奏者 → [[恰幅のよい]]男","布を反対側に・[[絨毯]]・[[ガラス瓶|瓶]]"],a:"変える"},
+ {n:["[[ウィレム・ファン・ミーリス]]","《トランペット奏者》[[1700]]年・[[油彩]]、[[板]]","[[アルテ・マイスター絵画館]]（[[ドレスデン]]）"],a:"＝借用",st:1},
+ {h:"なぜ許されたか（当時の理論）",c:"b",a:"支え"},
+ {g:[["[[ハウブラーケン]]：[[シチュー]]＋","「[[独創性]]というソース」"],["[[ユニウス]]：「[[似ていない類似]]」"],["[[アンゲル]]：正しい借用は","借用元の画家を[[讃える|称える]]"]]},
+ {h:"見る者と市場",c:"g",a:"だから"},
+ {n:["ダウを思い出しながら違いを探す","＝[[謎解き]]のような知的な楽しみ","~対比：[[フート|ヘンドリック・ヤコブ・フート]]の「[[似すぎた類似]]」"]},
+ {n:["ダウが[[高騰]]して入手困難","→ コレクターの需要に応える"],a:"背景"},
+ {k:["単なる[[模倣]]ではなく","巨匠を讃え、新しい[[解釈]]を加える","[[主体的な選択|主体的選択]]"],a:"したがって"}]},
+{cap:"17世紀の巨匠（ダウ）を求める流れと、18世紀の画家（デ・モニ）を求める流れが、同じ「価値の体系」に合流します。",items:[
+ {h:"17世紀の巨匠を求めて",c:"g"},
+ {n:["[[バーデン]]辺境伯夫人","[[カロリーネ・ルイーゼ]]","~手持ちのダウ作品に[[満足せず]]"]},
+ {n:["[[1768]]年[[4]]月 パリの画商[[エーベルツ|エバーツ]]が","コレクター[[ゲニャ]]の死を伝える"],a:"知らせ"},
+ {n:["[[競売|オークション]]を待ち、入念に購入計画"],a:"計画"},
+ {n:["ダウ《[[台所の召使い|台所の召使]]》","[[1652]]年・油彩、[[画布|カンヴァス|キャンバス]]","[[1769]]年 [[代理人]]が[[6,220]][[リーヴル]]で落札","~[[1706]]年 [[770]] → [[1741]]年 [[1,290]]ギルダー"],a:"落札",st:1},
+ {n:["版画家[[ウィレ]]が競り負け「本当に[[心残り]]」","＝[[国際的]]な競争の的"],a:"競り合い"},
+ {h:"同じ時期に18世紀の画家も",c:"s",a:"さらに"},
+ {n:["[[ルイ・デ・モニ|デ・モニ]]の作品も求める"]},
+ {n:["画商[[ゴル|ゴル・ファン・フランケンシュタイン]]が[[目利き]]に確かめさせる","→「[[全盛期]]の作品」"],a:"品質"},
+ {n:["デ・モニはもう[[絵を描けない|描けない]]体","→ 新作は望めない＝希少"],a:"希少性"},
+ {n:["《[[魚売りの女]]》","《[[猫から鳥を守る少年]]》","~いずれもカールスルーエ州立美術館"],a:"高値でも購入",st:1},
+ {n:["ダウの[[型]]を継ぐ（[[アーチ]]型の窓枠）","→ 高騰したダウを[[補う]]"],a:"なぜ"},
+ {k:["コレクターと画商の[[ネットワーク]]が","17世紀と18世紀を同じ[[価値の体系]]に","→ 18世紀の画家は高く[[評価]]された"],a:"このように"}]}
+];
+const lines=it=>it.g?it.g.flat():(it.n||it.k||[]);
+const FB=F.map(f=>{const b=[];f.items.forEach(it=>lines(it).forEach(l=>l.replace(/\[\[(.+?)\]\]/g,(_,x)=>{b.push(x.split("|"));return""})));return b});
+function drawFlow(){
+  const q=S.q,vals=S.flow[q],mk=S.fmarks[q];let k=0,c=FC.g,prevHead=true,first=true,out="";
+  const ln=t=>t.split(/\[\[(.+?)\]\]/).map((p,i)=>{
+    if(!(i%2))return E(p);
+    const j=k++,ans=p.split("|")[0],m=mk[j]||"";
+    const w=Math.min(ans.length*1.05+1.6,15);
+    return `<input class="bl ${m}" id="f${j}" data-k="${j}" style="width:${w}em" value="${E(vals[j]||"")}" placeholder="${S.hint?E(ans[0])+"…":""}" aria-label="空欄${j+1}" autocomplete="off" enterkeyhint="next">${m==="ng"?`<span class="fix">${E(ans)}</span>`:""}`;
+  }).join("");
+  const box=(ls,cls)=>`<div class="fn ${cls}" style="--c:${c}">${ls.map(l=>l.startsWith("~")?`<p class="fs">${ln(l.slice(1))}</p>`:`<p>${ln(l)}</p>`).join("")}</div>`;
+  for(const it of F[q].items){
+    if(!first&&(it.h||!prevHead))out+=`<div class="fa${it.a?"":" short"}" aria-hidden="true">${it.a?`<span>${E(it.a)}</span>`:""}</div>`;
+    if(it.h){c=FC[it.c];out+=`<p class="fh" style="--c:${c}">${E(it.h)}</p>`;prevHead=true;first=false;continue}
+    if(it.g)out+=`<div class="fg">${it.g.map(ls=>box(ls,"")).join("")}</div>`;
+    else if(it.k)out+=box(it.k,"fk");
+    else{const keep=c;if(it.st)c=FC.g;out+=box(it.n,it.st?"st":"");c=keep}
+    prevHead=false;first=false;
+  }
+  $("flows").innerHTML=out+`<p class="fcap">${E(F[q].cap)}</p>`;
+  $("hintF").setAttribute("aria-pressed",String(S.hint));
+  const n=FB[q].length,ok=mk.filter(x=>x==="ok").length,checked=mk.some(x=>x==="ok"||x==="ng");
+  $("flowTip").innerHTML=checked?`正解 <b>${ok}</b> / ${n}　${ok===n?"全問正解です。ステップ2の穴埋めに進みましょう。":"赤い空所は、正しい答えを横に表示しています。"}`:`空所は${n}個あります。矢印の横の言葉（なぜ次につながるか）をたどりながら埋めて、「答え合わせ」を押してください。Enterで次の空所に移ります。`;
+}
+function render(){
+  document.querySelectorAll(".spark").forEach(e=>e.remove());
+  nav();
+  $("tag").textContent=["ステップ2　キーワード穴埋め","ステップ3　白紙から書く","ステップ1　因果フロー"][S.step];
+  $("ask").textContent=Q[S.q].ask;
+  $("s0").hidden=S.step!==2;$("s1").hidden=S.step!==0;$("s2").hidden=S.step!==1;
+  $("hint").setAttribute("aria-pressed",String(S.hint));
+  [drawCloze,drawEssay,drawFlow][S.step]();
+  save();
+}
+$("qs").addEventListener("click",e=>{const b=e.target.closest("button");if(b){S.q=+b.dataset.q;render()}});
+$("steps").addEventListener("click",e=>{const b=e.target.closest("button");if(b){S.step=+b.dataset.s;render()}});
+$("cloze").addEventListener("input",e=>{const el=e.target;if(!el.dataset.j)return;const j=+el.dataset.j;S.cloze[S.q][j]=el.value;if(S.marks[S.q][j]){S.marks[S.q][j]="";el.className="bl";const f=el.nextElementSibling;if(f&&f.classList.contains("fix"))f.remove()}save()});
+$("cloze").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing&&e.target.dataset.j){e.preventDefault();const nx=$("b"+(+e.target.dataset.j+1));nx?nx.focus():$("check1").focus()}});
+$("check1").onclick=()=>{const q=S.q,b=P[q].blanks;S.marks[q]=b.map((a,j)=>{const v=N(S.cloze[q][j]||"");return v&&a.some(x=>N(x)===v)?"ok":"ng"});const ok=S.marks[q].filter(x=>x==="ok").length;S.best1[q]=Math.max(S.best1[q]??0,ok);render();sparkle("#cloze .bl.ok",$("score1").querySelector("b"),ok===b.length)};
+$("retry1").onclick=()=>{const q=S.q;S.marks[q].forEach((m,j)=>{if(m!=="ok"){S.cloze[q][j]="";S.marks[q][j]=""}});render();const f=[...document.querySelectorAll(".bl")].find(x=>!x.value);f&&f.focus()};
+$("show1").onclick=()=>{const q=S.q;P[q].blanks.forEach((a,j)=>{if(S.marks[q][j]!=="ok"){S.cloze[q][j]=a[0];S.marks[q][j]="shown"}});render()};
+$("reset1").onclick=()=>{S.cloze[S.q]=[];S.marks[S.q]=[];render()};
+$("hint").onclick=()=>{S.hint=!S.hint;render()};
+$("go1").onclick=()=>{S.step=0;render();window.scrollTo({top:$("tag").getBoundingClientRect().top+scrollY-20});const f=document.querySelector("#cloze .bl");f&&f.focus({preventScroll:true})};
+$("flows").addEventListener("input",e=>{const el=e.target;if(!el.dataset.k)return;const k=+el.dataset.k;S.flow[S.q][k]=el.value;if(S.fmarks[S.q][k]){S.fmarks[S.q][k]="";el.className="bl";const f=el.nextElementSibling;if(f&&f.classList.contains("fix"))f.remove()}save()});
+$("flows").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing&&e.target.dataset.k){e.preventDefault();const nx=$("f"+(+e.target.dataset.k+1));nx?nx.focus():$("checkF").focus()}});
+$("checkF").onclick=()=>{const q=S.q;S.fmarks[q]=FB[q].map((a,k)=>{const v=N(S.flow[q][k]||"");return v&&a.some(x=>N(x)===v)?"ok":"ng"});const ok=S.fmarks[q].filter(x=>x==="ok").length;S.bestF[q]=Math.max(S.bestF[q]??0,ok);render();sparkle("#flows .bl.ok",$("flowTip").querySelector("b"),ok===FB[q].length)};
+$("retryF").onclick=()=>{const q=S.q;S.fmarks[q].forEach((m,k)=>{if(m!=="ok"){S.flow[q][k]="";S.fmarks[q][k]=""}});render();const f=[...document.querySelectorAll("#flows .bl")].find(x=>!x.value);f&&f.focus()};
+$("showF").onclick=()=>{const q=S.q;FB[q].forEach((a,k)=>{if(S.fmarks[q][k]!=="ok"){S.flow[q][k]=a[0];S.fmarks[q][k]="shown"}});render()};
+$("resetF").onclick=()=>{S.flow[S.q]=[];S.fmarks[S.q]=[];render()};
+$("hintF").onclick=()=>{S.hint=!S.hint;render()};
+$("go2").onclick=()=>{S.step=1;render();$("essay").focus()};
+$("essay").addEventListener("input",()=>{S.essay[S.q]=$("essay").value;len();save()});
+$("check2").onclick=()=>{S.essay[S.q]=$("essay").value;grade2(true);$("res2").hidden=false;$("score2").scrollIntoView({block:"nearest"});const hit=document.querySelectorAll("#keys .hit").length;sparkle("#keys .hit",$("score2").querySelector("b"),hit===Q[S.q].keys.length)};
+$("clear2").onclick=()=>{S.essay[S.q]="";S.done2[S.q]=false;render();$("essay").focus()};
+
+const h=window.claude?.hot;
+h?.snapshot?.(()=>S);
+const start=d=>{
+  let src=d&&d.cloze?d:null;
+  if(!src){try{src=JSON.parse(localStorage.getItem(LS)||"null")}catch(e){}}
+  if(src&&src.cloze)S=Object.assign(S,src);
+  for(const k of ["flow","fmarks"])if(!Array.isArray(S[k]))S[k]=[[],[],[]];
+  if(!Array.isArray(S.bestF))S.bestF=[null,null,null];
+  delete S.flowHide;
+  if(S.cv!==3){S.cloze[0]=[];S.marks[0]=[];S.best1[0]=null;S.flow[0]=[];S.fmarks[0]=[];S.bestF[0]=null;S.done2[0]=false;S.best2[0]=null;S.cv=3}
+  render();
+};
+h?.ready?h.ready(start):start(h?.data);
+}
+</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
+</body>
+</html>
